@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Ari Angga Saputra | Portofolio</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* header / navbar */
+        .navbar {
+            background: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(8px);
+            background: rgba(255,255,255,0.92);
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .logo {
+            font-weight: 700;
+            font-size: 1.4rem;
+            background: linear-gradient(135deg, #1e293b, #2d3a4f);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #1e293b;
+            transition: 0.2s;
+        }
+        .nav-links a:hover {
+            color: #3b82f6;
+        }
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.6rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* sections */
+        section {
+            padding: 64px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .section-title {
+            font-size: 1.9rem;
+            font-weight: 700;
+            margin-bottom: 40px;
+            letter-spacing: -0.02em;
+            border-left: 5px solid #3b82f6;
+            padding-left: 20px;
+        }
+
+        /* hero */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+        .hero-content {
+            flex: 1;
+        }
+        .hero-badge {
+            background: #e0f2fe;
+            color: #0369a1;
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        .hero-content h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 16px;
+            background: linear-gradient(to right, #0f172a, #2563eb);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .hero-tagline {
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: #334155;
+            margin-bottom: 20px;
+        }
+        .hero-desc {
+            color: #475569;
+            max-width: 500px;
+            margin-bottom: 28px;
+        }
+        .hero-image {
+            flex: 0.8;
+            text-align: center;
+        }
+        .hero-image img {
+            width: 240px;
+            height: 240px;
+            object-fit: cover;
+            border-radius: 50%;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.2);
+            border: 4px solid white;
+        }
+        .btn-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .btn-primary {
+            background: #1e293b;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #0f172a;
+            transform: translateY(-2px);
+        }
+        .btn-outline {
+            border: 1.5px solid #cbd5e1;
+            color: #1e293b;
+        }
+        .btn-outline:hover {
+            border-color: #3b82f6;
+            background: #f1f5f9;
+        }
+
+        /* experience cards */
+        .exp-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+        .exp-card {
+            background: white;
+            border-radius: 24px;
+            padding: 24px 28px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            border: 1px solid #eef2ff;
+            transition: 0.2s;
+        }
+        .exp-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+        .exp-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+        .exp-date {
+            color: #3b82f6;
+            font-weight: 500;
+        }
+        .exp-company {
+            color: #475569;
+            font-weight: 500;
+            margin-bottom: 16px;
+        }
+        .exp-desc {
+            margin-top: 12px;
+            padding-left: 20px;
+            list-style-type: disc;
+            color: #334155;
+        }
+        .exp-desc li {
+            margin-bottom: 8px;
+        }
+        .metric {
+            color: #0f172a;
+            font-weight: 700;
+            background: #eef2ff;
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-right: 8px;
+        }
+
+        /* project cards */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 32px;
+        }
+        .project-card {
+            background: white;
+            border-radius: 24px;
+            padding: 24px;
+            border: 1px solid #e2e8f0;
+            transition: all 0.2s;
+        }
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.1);
+        }
+        .project-icon {
+            font-size: 2rem;
+            color: #3b82f6;
+            margin-bottom: 16px;
+        }
+        .project-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .project-desc {
+            color: #334155;
+            margin-bottom: 12px;
+        }
+        .project-impact {
+            background: #f1f5f9;
+            padding: 10px;
+            border-radius: 16px;
+            margin-top: 16px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* skills */
+        .skills-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 48px;
+            justify-content: space-between;
+        }
+        .skill-category {
+            flex: 1;
+            min-width: 200px;
+        }
+        .skill-category h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+        }
+        .skill-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .skill-tag {
+            background: white;
+            border: 1px solid #cbd5e1;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        /* contact */
+        .contact-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        .contact-item {
+            background: white;
+            border-radius: 60px;
+            padding: 12px 28px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #1e293b;
+            font-weight: 500;
+            border: 1px solid #e2e8f0;
+            transition: 0.2s;
+        }
+        .contact-item i {
+            font-size: 1.3rem;
+            color: #3b82f6;
+        }
+        .contact-item:hover {
+            background: #f1f5f9;
+            border-color: #3b82f6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 32px 0;
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 800px) {
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+            .hero-content h1 {
+                font-size: 2.3rem;
+            }
+            .btn-group {
+                justify-content: center;
+            }
+            .nav-links {
+                display: none;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+            .nav-links.mobile-open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: white;
+                padding: 24px;
+                gap: 20px;
+                box-shadow: 0 12px 20px rgba(0,0,0,0.05);
+            }
+            .section-title {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">AriAngga</div>
+            <button class="mobile-menu-btn" id="menuToggle" aria-label="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#about">Tentang</a></li>
+                <li><a href="#experience">Pengalaman</a></li>
+                <li><a href="#projects">Proyek</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home">
+            <div class="container hero">
+                <div class="hero-content">
+                    <div class="hero-badge"><i class="fas fa-rocket"></i> Siap berkontribusi</div>
+                    <h1>Ari Angga Saputra</h1>
+                    <div class="hero-tagline">Customer Service Specialist | Social Media Admin</div>
+                    <p class="hero-desc">Membantu bisnis tumbuh melalui layanan pelanggan berkualitas dan strategi media sosial yang berdampak.</p>
+                    <div class="btn-group">
+                        <a href="#contact" class="btn btn-primary">Hubungi Saya</a>
+                        <a href="#projects" class="btn btn-outline">Lihat Proyek</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi_bT6QNAP2ypNLL0CoIpmXPvGBZFgLdKR2aQj38p3ny65fd37AfySUrv0kq3tP_PQe3cRNlpTXSCMdaQHrjRu5rpf6pEvPAASy0wB_MZdJAAHLPpXmQsYOJL0bksk9Un-xJgKoJSwc25tk-MXiIhIrFuQzzvrcbhOqn1MrBHJNxCZ_j2MjslPgc0nmSrdk/s1280/photo_2026-03-26_16-13-43.jpg" alt="Foto Profil Ari Angga">
+                </div>
+            </div>
+        </section>
+
+        <!-- About / Ringkasan Profil -->
+        <section id="about">
+            <div class="container">
+                <h2 class="section-title">Tentang Saya</h2>
+                <div style="max-width: 900px; background: white; padding: 28px 32px; border-radius: 32px; border: 1px solid #eef2ff;">
+                    <p style="font-size: 1.1rem; line-height: 1.5; color: #0f172a;">Berpengalaman menangani pelanggan di industri keuangan digital (Kripto) serta mengelola media sosial untuk brand. Terbiasa bekerja dengan target, menjaga kualitas layanan, dan membangun engagement komunitas. Saat ini juga aktif sebagai moderator komunitas kripto dengan pengalaman mengotomatisasi keamanan menggunakan bot.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Work Experience dengan Metrik -->
+        <section id="experience">
+            <div class="container">
+                <h2 class="section-title">Pengalaman Kerja</h2>
+                <div class="exp-grid">
+                    <div class="exp-card">
+                        <div class="exp-header">
+                            <span class="exp-title">Customer Service Specialist</span>
+                            <span class="exp-date">2024 – 2025</span>
+                        </div>
+                        <div class="exp-company">GreenX Exchanger · Fintech (Kripto)</div>
+                        <ul class="exp-desc">
+                            <li><span class="metric">+150 keluhan/minggu</span> ditangani dengan resolusi <strong><24 jam</strong>, menjaga CSAT di atas 4.5/5.</li>
+                            <li>Edukasi pengguna seputar transaksi platform, <span class="metric">menurunkan kesalahan input hingga 30%</span>.</li>
+                            <li>Mengidentifikasi pola pertanyaan umum dan menciptakan template jawaban, mempercepat respons rata-rata dari 2 jam menjadi <strong>30 menit</strong>.</li>
+                        </ul>
+                    </div>
+                    <div class="exp-card">
+                        <div class="exp-header">
+                            <span class="exp-title">Social Media Admin</span>
+                            <span class="exp-date">2022 – 2025</span>
+                        </div>
+                        <div class="exp-company">PT Mitra Sangkara Abadi · Branding & Digital</div>
+                        <ul class="exp-desc">
+                            <li>Mengelola konten media sosial (Instagram, TikTok) dan strategi branding, <span class="metric">meningkatkan engagement rate 25%</span> dalam 1 tahun.</li>
+                            <li>Mengatur kalender konten bulanan & analisis performa, menghasilkan <span class="metric">+15% followers organik</span> selama 3 bulan.</li>
+                            <li>Kolaborasi dengan tim kreatif untuk meningkatkan awareness brand di segmen target.</li>
+                        </ul>
+                    </div>
+                    <div class="exp-card">
+                        <div class="exp-header">
+                            <span class="exp-title">Moderator & Otomatisasi Komunitas</span>
+                            <span class="exp-date">2025 (Apr – Agu)</span>
+                        </div>
+                        <div class="exp-company">Happy Music · Aetherium (ATVM) · Volunteer</div>
+                        <ul class="exp-desc">
+                            <li>Membangun bot otomatis (deteksi phishing, spammer) untuk menjaga keamanan komunitas berskala 1000+ anggota.</li>
+                            <li><span class="metric">Mengurangi laporan spam hingga 90%</span> dengan sistem moderasi real-time.</li>
+                            <li>Menjaga komunitas tetap kondusif dan membatasi promosi tidak sah secara otomatis.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Proyek Unggulan / Studi Kasus -->
+        <section id="projects">
+            <div class="container">
+                <h2 class="section-title">Studi Kasus & Proyek Unggulan</h2>
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <div class="project-icon"><i class="fas fa-robot"></i></div>
+                        <div class="project-title">Bot Otomatis Moderasi</div>
+                        <div class="project-desc">Komunitas crypto rentan phishing. Saya membuat bot telegram berbasis deteksi kata kunci dan tautan berbahaya.</div>
+                        <div class="project-impact">✅ Hasil: 1000+ anggota terlindungi, spam turun 90%, komunitas lebih aman & terpercaya.</div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-icon"><i class="fas fa-chart-line"></i></div>
+                        <div class="project-title">Growth Engagement Media Sosial</div>
+                        <div class="project-desc">Mengubah strategi dari konten promosi ke edukasi + interaktif (poll, quiz) di Instagram.</div>
+                        <div class="project-impact">📈 Engagement rate naik 25%, follower +15% dalam 3 bulan tanpa iklan berbayar.</div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-icon"><i class="fas fa-headset"></i></div>
+                        <div class="project-title">Optimasi Layanan Pelanggan</div>
+                        <div class="project-desc">Membuat knowledge base & template respons cepat untuk mengurangi waktu tunggu pelanggan.</div>
+                        <div class="project-impact">⚡ Waktu respons turun dari 120 menit → 30 menit, CSAT meningkat 0.7 poin.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills & Tools -->
+        <section id="skills">
+            <div class="container">
+                <h2 class="section-title">Skills & Tools</h2>
+                <div class="skills-wrapper">
+                    <div class="skill-category">
+                        <h3><i class="fas fa-comment-dots"></i> Customer Service</h3>
+                        <div class="skill-items">
+                            <span class="skill-tag">Live Chat Support</span>
+                            <span class="skill-tag">Complaint Management</span>
+                            <span class="skill-tag">CSAT Improvement</span>
+                            <span class="skill-tag">CRM Tools</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h3><i class="fas fa-hashtag"></i> Social Media</h3>
+                        <div class="skill-items">
+                            <span class="skill-tag">Content Planning</span>
+                            <span class="skill-tag">Meta Business Suite</span>
+                            <span class="skill-tag">Engagement Strategy</span>
+                            <span class="skill-tag">Analytics Insight</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h3><i class="fas fa-microchip"></i> Tools & Otomatisasi</h3>
+                        <div class="skill-items">
+                            <span class="skill-tag">Microsoft Office</span>
+                            <span class="skill-tag">Google Workspace</span>
+                            <span class="skill-tag">Telegram Bot (Python/JS)</span>
+                            <span class="skill-tag">Moderation API</span>
+                        </div>
+                    </div>
+                </div>
+                <div style="margin-top: 32px;">
+                    <h3 style="margin-bottom: 16px;">Soft Skills</h3>
+                    <div class="skill-items">
+                        <span class="skill-tag">Problem Solving</span>
+                        <span class="skill-tag">Adaptability</span>
+                        <span class="skill-tag">Time Management</span>
+                        <span class="skill-tag">Teamwork</span>
+                        <span class="skill-tag">Komunikasi Efektif</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kontak & Link -->
+        <section id="contact">
+            <div class="container" style="text-align: center;">
+                <h2 class="section-title" style="border-left: none; text-align: center;">Terhubung Dengan Saya</h2>
+                <div class="contact-links">
+                    <a href="mailto:anggaari143@gmail.com" class="contact-item"><i class="fas fa-envelope"></i> anggaari143@gmail.com</a>
+                    <a href="https://wa.me/6289653356192" class="contact-item" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> 0896-5335-6192</a>
+                    <a href="https://www.linkedin.com/in/ariangga" class="contact-item" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i> LinkedIn/ariangga</a>
+                    <a href="https://github.com/newhunt" class="contact-item" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub Portfolio</a>
+                </div>
+                <p style="margin-top: 40px; color: #475569;">📌 Portofolio ini dibuat sebagai representasi keterampilan & studi kasus. Tersedia di GitHub Pages.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Ari Angga Saputra. Dibangun dengan antusiasme untuk dampak nyata.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        if (menuToggle) {
+            menuToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('mobile-open');
+            });
+        }
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === "#" || href === "") return;
+                const target = document.querySelector(href);
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth' });
+                    if (navLinks.classList.contains('mobile-open')) {
+                        navLinks.classList.remove('mobile-open');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
